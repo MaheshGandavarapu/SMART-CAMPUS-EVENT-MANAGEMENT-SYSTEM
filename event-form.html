@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Form</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <main class="auth">
+
+        <form 
+            class="glass form event-form"
+            th:action="@{/admin/events/save}" 
+            th:object="${event}" 
+            method="post"
+        >
+
+            <h1>Event Details</h1>
+
+            <!-- Hidden ID -->
+            <input type="hidden" th:field="*{id}">
+
+            <!-- Event Title -->
+            <input 
+                type="text" 
+                th:field="*{title}" 
+                placeholder="Event Title" 
+                required>
+
+            <!-- Department -->
+            <input 
+                type="text" 
+                th:field="*{department}" 
+                placeholder="Department" 
+                required>
+
+            <!-- Event Type -->
+            <input 
+                type="text" 
+                th:field="*{type}" 
+                placeholder="Event Type" 
+                required>
+
+            <!-- Event Date -->
+            <input 
+                type="date" 
+                th:field="*{eventDate}" 
+                required>
+
+            <!-- Venue -->
+            <input 
+                type="text" 
+                th:field="*{venue}" 
+                placeholder="Venue" 
+                required>
+
+            <!-- Seats -->
+            <input 
+                type="number" 
+                th:field="*{seats}" 
+                placeholder="Available Seats" 
+                min="1"
+                required>
+
+            <!-- Image URL -->
+            <input 
+                type="text" 
+                th:field="*{imageUrl}" 
+                placeholder="/images/event1.svg">
+
+            <!-- Description -->
+            <textarea 
+                th:field="*{description}" 
+                placeholder="Event Description"
+                rows="4"
+                required></textarea>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn">
+                Save Event
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

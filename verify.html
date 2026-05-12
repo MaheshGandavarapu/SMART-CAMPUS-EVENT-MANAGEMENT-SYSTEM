@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify OTP</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <main class="auth">
+
+        <form 
+            class="glass form otp-form"
+            th:action="@{/verify}" 
+            method="post"
+        >
+
+            <h1>Email OTP Verification</h1>
+
+            <p>
+                Enter the OTP sent to your email. If mail is disabled,
+                check your Eclipse console.
+            </p>
+
+            <!-- Error Message -->
+            <p class="err" th:text="${error}">
+                Invalid OTP message
+            </p>
+
+            <!-- Email -->
+            <input 
+                type="email"
+                name="email" 
+                th:value="${email}" 
+                placeholder="Email Address" 
+                required>
+
+            <!-- OTP -->
+            <input 
+                type="text"
+                name="otp" 
+                placeholder="6 Digit OTP" 
+                maxlength="6"
+                required>
+
+            <!-- Submit -->
+            <button type="submit" class="btn">
+                Verify OTP
+            </button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

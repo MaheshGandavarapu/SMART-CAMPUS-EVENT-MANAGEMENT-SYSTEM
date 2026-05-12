@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Campus</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="glass reveal">
+            <span class="tag">Vintage Green Campus Portal</span>
+
+            <h1>Manage Events, Workshops & Seminars Beautifully</h1>
+
+            <p>
+                Browse campus events, verify your email with OTP, register instantly,
+                submit feedback, and download premium PDF tickets.
+            </p>
+
+            <a class="btn" th:href="@{/events}">
+                Explore Events
+            </a>
+        </div>
+
+        <div class="hero-image-box">
+            <img 
+                class="hero-img" 
+                th:src="@{/images/campus.svg}" 
+                alt="Smart Campus Event Management">
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section class="events-section">
+        <h2 class="section-title">Upcoming Events</h2>
+
+        <div class="grid">
+            <div class="card reveal" th:each="e : ${events}">
+                <img 
+                    th:src="${e.imageUrl}" 
+                    alt="Event Image"
+                    class="event-img">
+
+                <div class="card-content">
+                    <h3 th:text="${e.title}">Event Title</h3>
+
+                    <p th:text="${e.description}">
+                        Event description will appear here.
+                    </p>
+
+                    <a class="btn small" th:href="@{/events}">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

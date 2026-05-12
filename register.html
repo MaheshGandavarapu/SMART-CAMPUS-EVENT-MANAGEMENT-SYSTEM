@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <main class="auth">
+
+        <form 
+            class="glass form register-form"
+            th:action="@{/register}" 
+            th:object="${user}" 
+            method="post"
+        >
+
+            <h1>Create Student Account</h1>
+
+            <!-- Error Message -->
+            <p class="err" th:text="${error}">
+                Registration error message
+            </p>
+
+            <!-- Full Name -->
+            <input 
+                type="text"
+                th:field="*{name}" 
+                placeholder="Full Name" 
+                required>
+
+            <!-- Email -->
+            <input 
+                type="email"
+                th:field="*{email}" 
+                placeholder="Email Address" 
+                required>
+
+            <!-- Password -->
+            <input 
+                type="password"
+                th:field="*{password}" 
+                placeholder="Password" 
+                required>
+
+            <!-- Submit -->
+            <button type="submit" class="btn">
+                Send Email OTP
+            </button>
+
+            <!-- Redirect -->
+            <p class="link-text">
+                Already registered?
+                <a th:href="@{/login}">Login</a>
+            </p>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

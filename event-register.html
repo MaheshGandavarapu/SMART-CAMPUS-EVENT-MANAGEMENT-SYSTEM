@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <main class="auth wide-auth">
+
+        <form 
+            class="glass form wide-form registration-form"
+            th:action="@{/events/{id}/register(id=${event.id})}" 
+            th:object="${registration}" 
+            method="post"
+        >
+
+            <span class="tag">Premium Event Registration</span>
+
+            <h1 th:text="${event.title}">
+                Event Title
+            </h1>
+
+            <p>
+                Fill all required details. These details will be printed on your downloadable PDF ticket.
+            </p>
+
+            <!-- Form Grid -->
+            <div class="form-grid">
+
+                <input 
+                    type="text"
+                    th:field="*{fullName}" 
+                    placeholder="Full Name *" 
+                    required>
+
+                <input 
+                    type="email"
+                    th:field="*{personalEmail}" 
+                    placeholder="Email *" 
+                    required>
+
+                <input 
+                    type="tel"
+                    th:field="*{phone}" 
+                    placeholder="Phone Number *" 
+                    required>
+
+                <input 
+                    type="text"
+                    th:field="*{rollNo}" 
+                    placeholder="Roll Number / ID *" 
+                    required>
+
+                <input 
+                    type="text"
+                    th:field="*{department}" 
+                    placeholder="Department *" 
+                    required>
+
+                <input 
+                    type="text"
+                    th:field="*{academicYear}" 
+                    placeholder="Academic Year / Semester">
+
+                <input 
+                    type="number" 
+                    min="1" 
+                    max="10"
+                    th:field="*{attendees}" 
+                    placeholder="Number of Attendees *" 
+                    required>
+
+            </div>
+
+            <!-- Special Requirements -->
+            <textarea 
+                th:field="*{specialRequirements}" 
+                placeholder="Special requirements / notes"
+                rows="4"></textarea>
+
+            <!-- Actions -->
+            <div class="form-actions">
+                <button type="submit" class="btn">
+                    Confirm Registration
+                </button>
+
+                <a class="link" th:href="@{/events}">
+                    Back to Events
+                </a>
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

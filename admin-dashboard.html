@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <main class="page">
+
+        <div class="page-header">
+            <h1>Admin Dashboard</h1>
+
+            <a class="btn" th:href="@{/admin/events/new}">
+                Add New Event
+            </a>
+        </div>
+
+        <!-- Statistics Cards -->
+        <section class="stats">
+            <div class="glass stat-card">
+                <h2 th:text="${#lists.size(events)}">0</h2>
+                <p>Total Events</p>
+            </div>
+
+            <div class="glass stat-card">
+                <h2 th:text="${#lists.size(registrations)}">0</h2>
+                <p>Total Registrations</p>
+            </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="glass chart-box">
+            <h2>Event Registration Statistics</h2>
+            <canvas id="chart"></canvas>
+        </section>
+
+        <!-- Events Table -->
+        <section class="glass table-box">
+            <h2>Manage Events</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="e : ${events}">
+                        <td th:text="${e.title}">Event Title</td>
+                        <td th:text="${e.eventDate}">Event Date</td>
+                        <td>
+                            <a th:href="@{/admin/events/edit/{id}(id=${e.id})}">
+                                Edit
+                            </a>
+                            |
+                            <a th:href="@{/admin/events/delete/{id}(id=${e.id})}">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <!-- Chart JS -->
+    <script th:inline="javascript">
+        let data = [[${chartData}]];
+
+        new Chart(document.getElementById('chart'), {
+            type: 'bar',
+            data: {
+                labels: data.map(x => x[0]),
+                datasets: [{
+                    label: 'Registrations',
+                    data: data.map(x => x[1])
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: true
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

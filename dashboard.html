@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div th:replace="~{fragments :: nav}"></div>
+
+    <main class="page">
+
+        <!-- Dashboard Header -->
+        <div class="section-head">
+            <span class="tag">Student Dashboard</span>
+
+            <h1 th:text="'Hello, ' + ${user.name}">
+                Hello, Student
+            </h1>
+
+            <p>
+                Your registrations, tickets, and feedback are shown here.
+            </p>
+        </div>
+
+        <!-- Empty Registration Message -->
+        <section th:if="${#lists.isEmpty(registrations)}" class="glass empty-box">
+            <h2>No registered events yet</h2>
+
+            <p>
+                Events are available below. Register to generate your premium PDF ticket.
+            </p>
+
+            <a class="btn" th:href="@{/events}">
+                Explore Events
+            </a>
+        </section>
+
+        <!-- Registered Events -->
+        <section class="grid" th:if="${!#lists.isEmpty(registrations)}">
+            <div class="card" th:each="r : ${registrations}">
+
+                <h3 th:text="${r.event.title}">
+                    Event Title
+                </h3>
+
+                <p>
+                    <b>Date:</b>
+                    <span th:text="${r.event.eventDate}">Event Date</span>
+                </p>
+
+                <p>
+                    <b>Name:</b>
+                    <span th:text="${r.fullName}">Student Name</span>
+                </p>
+
+                <p>
+                    <b>Roll No:</b>
+                    <span th:text="${r.rollNo}">Roll Number</span>
+                </p>
+
+                <p>
+                    <b>Attendees:</b>
+                    <span th:text="${r.attendees}">1</span>
+                </p>
+
+                <p>
+                    <b>Status:</b>
+                    <span th:text="${r.status}">Confirmed</span>
+                </p>
+
+                <a class="btn" th:href="@{/ticket/{id}(id=${r.id})}">
+                    Download PDF Ticket
+                </a>
+
+                <form th:action="@{/feedback/{id}(id=${r.id})}" method="post" class="feedback-form">
+                    <textarea 
+                        name="feedback" 
+                        placeholder="Write your feedback here..."
+                        required></textarea>
+
+                    <button type="submit" class="btn small">
+                        Submit Feedback
+                    </button>
+                </form>
+
+            </div>
+        </section>
+
+        <!-- Available Events -->
+        <div class="section-head small-head">
+            <h2>Available Events</h2>
+        </div>
+
+        <section class="grid">
+            <div class="card event-card" th:each="e : ${events}">
+
+                <img 
+                    th:src="${e.imageUrl}" 
+                    alt="Event Image"
+                    class="event-img">
+
+                <h3 th:text="${e.title}">
+                    Event Title
+                </h3>
+
+                <p th:text="${e.description}">
+                    Event description will appear here.
+                </p>
+
+                <a class="btn small" th:href="@{/events/{id}/register(id=${e.id})}">
+                    Register
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
